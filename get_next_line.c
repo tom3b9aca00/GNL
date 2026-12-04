@@ -6,7 +6,7 @@
 /*   By: tommilli <tommilli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:50:33 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/04 21:58:09 by tommilli         ###   ########.fr       */
+/*   Updated: 2026/12/04 22:01:12 by tommilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,11 @@ char *get_next_line(int fd)
 	char *tmp;
 
 	j = read(fd, buf, BUFFER_SIZE);
-	while (j)
+	while (j > 0)
 	{
 		if (ft_strchr(buf, IS_SEP))
 			tmp = ft_strjoin(tmp, buf);
+		j = read(fd, buf, BUFFER_SIZE);
 	}
 	return (tmp);
 }

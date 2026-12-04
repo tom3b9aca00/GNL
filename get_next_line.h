@@ -6,7 +6,7 @@
 /*   By: tommilli <tommilli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:52:26 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/04 21:57:01 by tommilli         ###   ########.fr       */
+/*   Updated: 2026/12/04 22:00:38 by tommilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@
 # endif
 
 char	*get_next_line(int fd);
-char	*ft_strjoin(char *s1, const char *s2);
+char	*ft_strjoin(char *s1, char *s2);
 size_t	ft_strlen(const char *s);
 char	*ft_strchr(const char *str, int c);
 size_t	ft_strlcat(char *dst, const char *src, size_t size);
