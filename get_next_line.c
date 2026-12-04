@@ -6,7 +6,7 @@
 /*   By: tommilli <tommilli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:50:33 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/04 21:25:08 by tommilli         ###   ########.fr       */
+/*   Updated: 2026/12/04 21:41:00 by tommilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,24 @@ void *get_next_line(int fd)
 	j = read(fd, buf, BUFFER_SIZE);
 	while (j > 0)
 	{
-		write(1, buf, 1);
-		j++;
+		write(1, buf, j);
+		j = read(fd, buf, BUFFER_SIZE);
 	}
+}
+
+#include <fcntl.h>
+#include <stdio.h>
+
+int	main(int argc, char **argv)
+{
+	int	fd;
+
+	if (argc != 2)
+		return (1);
+	fd = open(argv[1], O_RDONLY);
+	if (fd == -1)
+		return (1);
+	get_next_line(fd);
+	close(fd);
+	return (0);
 }
