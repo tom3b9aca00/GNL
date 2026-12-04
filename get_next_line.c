@@ -6,23 +6,25 @@
 /*   By: tommilli <tommilli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:50:33 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/04 21:41:00 by tommilli         ###   ########.fr       */
+/*   Updated: 2026/12/04 21:58:09 by tommilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-void *get_next_line(int fd)
+char *get_next_line(int fd)
 {
 	char	buf[BUFFER_SIZE];
 	ssize_t	j;
+	char *tmp;
 
 	j = read(fd, buf, BUFFER_SIZE);
-	while (j > 0)
+	while (j)
 	{
-		write(1, buf, j);
-		j = read(fd, buf, BUFFER_SIZE);
+		if (ft_strchr(buf, IS_SEP))
+			tmp = ft_strjoin(tmp, buf);
 	}
+	return (tmp);
 }
 
 #include <fcntl.h>

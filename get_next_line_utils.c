@@ -6,52 +6,90 @@
 /*   By: tommilli <tommilli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:49:07 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/04 21:32:30 by tommilli         ###   ########.fr       */
+/*   Updated: 2026/12/04 21:59:07 by tommilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-// #include "get_next_line.h"
+#include "get_next_line.h"
 
-// char	*ft_strjoin(char const *s1, char const *s2)
-// {
-// 	char	*dest;
-// 	size_t	len;
+size_t	ft_strlen(const char *s)
+{
+	size_t	i;
 
-// 	len = ft_strlen(s1) + ft_strlen(s2);
-// 	if (!s1 || !s2)
-// 		return (NULL);
-// 	dest = malloc(sizeof(char) * len + 1);
-// 	if (!dest)
-// 		return (NULL);
-// 	ft_strlcpy(dest, s1, len + 1);
-// 	ft_strlcat(dest, s2, len + 1);
-// 	return (dest);
-// }
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
+}
 
-// char	*ft_strchr(const char *s, int c)
-// {
-// 	char	*ptr;
-// 	int		i;
+char	*ft_strchr(const char *s, int c)
+{
+	char	*ptr;
+	int		i;
 
-// 	i = 0;
-// 	ptr = (char *)s;
-// 	while (ptr[i])
-// 	{
-// 		if (ptr[i] == (char)c)
-// 			return (&ptr[i]);
-// 		i++;
-// 	}
-// 	if ((char)c == '\0')
-// 		return (&ptr[i]);
-// 	return (NULL);
-// }
+	i = 0;
+	ptr = (char *)s;
+	while (ptr[i])
+	{
+		if (ptr[i] == (char)c)
+			return (&ptr[i]);
+		i++;
+	}
+	if ((char)c == '\0')
+		return (&ptr[i]);
+	return (NULL);
+}
 
-// size_t	ft_strlen(const char *s)
-// {
-// 	size_t	i;
+size_t	ft_strlcpy(char *dst, const char *src, size_t size)
+{
+	size_t	i;
+	size_t	len;
 
-// 	i = 0;
-// 	while (s[i])
-// 		i++;
-// 	return (i);
-// }
+	i = 0;
+	len = ft_strlen(src);
+	if (size == 0)
+		return (len);
+	while (src[i] && (i < size - 1))
+	{
+		dst[i] = src[i];
+		i++;
+	}
+	dst[i] = '\0';
+	return (len);
+}
+
+size_t	ft_strlcat(char *dst, const char *src, size_t size)
+{
+	size_t	dst_len;
+	size_t	src_len;
+	size_t	i;
+
+	dst_len = ft_strlen(dst);
+	src_len = ft_strlen(src);
+	if (size <= dst_len)
+		return (src_len + size);
+	i = 0;
+	while (src[i] && ((dst_len + i) < size - 1))
+	{
+		dst[dst_len + i] = src[i];
+		i++;
+	}
+	dst[dst_len + i] = '\0';
+	return (dst_len + src_len);
+}
+
+char	*ft_strjoin(char  *s1, char  *s2)
+{
+	char	*dest;
+	size_t	len;
+
+	len = ft_strlen(s1) + ft_strlen(s2);
+	if (!s1 || !s2)
+		return (NULL);
+	dest = malloc(sizeof(char) * len + 1);
+	if (!dest)
+		return (NULL);
+	ft_strlcpy(dest, s1, len + 1);
+	ft_strlcat(dest, s2, len + 1);
+	return (dest);
+}
