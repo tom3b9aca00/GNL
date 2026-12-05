@@ -6,7 +6,7 @@
 /*   By: tom <tom@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:49:07 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/05 14:10:06 by tom              ###   ########.fr       */
+/*   Updated: 2026/12/05 14:11:29 by tom              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,11 +83,11 @@ char	*ft_strjoin(char  *s1, char  *s2)
 	char	*dest;
 	size_t	len;
 
-	len = ft_strlen(s1) + ft_strlen(s2);
 	if (!s2)
 		return (NULL);
 	if (!s1)
 		s1 = "";
+	len = ft_strlen(s1) + ft_strlen(s2);
 	dest = malloc(sizeof(char) * len + 1);
 	if (!dest)
 		return (NULL);
