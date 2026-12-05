@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tommilli <tommilli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tom <tom@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:50:33 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/04 22:01:12 by tommilli         ###   ########.fr       */
+/*   Updated: 2026/12/05 13:46:26 by tom              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 char *get_next_line(int fd)
 {
-	char	buf[BUFFER_SIZE];
+	char	buf[BUFFER_SIZE + 1];
 	ssize_t	j;
-	char *tmp;
+	static char *tmp;
 
 	j = read(fd, buf, BUFFER_SIZE);
 	while (j > 0)
@@ -24,6 +24,7 @@ char *get_next_line(int fd)
 		if (ft_strchr(buf, IS_SEP))
 			tmp = ft_strjoin(tmp, buf);
 		j = read(fd, buf, BUFFER_SIZE);
+		buf[j] = '\0';
 	}
 	return (tmp);
 }
