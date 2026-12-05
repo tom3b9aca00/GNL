@@ -6,7 +6,7 @@
 /*   By: tom <tom@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:50:33 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/05 13:46:26 by tom              ###   ########.fr       */
+/*   Updated: 2026/12/05 14:10:05 by tom              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,14 @@ char *get_next_line(int fd)
 	static char *tmp;
 
 	j = read(fd, buf, BUFFER_SIZE);
+	buf[j] = '\0';
 	while (j > 0)
 	{
-		if (ft_strchr(buf, IS_SEP))
-			tmp = ft_strjoin(tmp, buf);
-		j = read(fd, buf, BUFFER_SIZE);
 		buf[j] = '\0';
+		tmp = ft_strjoin(tmp, buf);
+		if (ft_strchr(tmp, IS_SEP))
+			break ;
+		j = read(fd, buf, BUFFER_SIZE);
 	}
 	return (tmp);
 }
@@ -41,7 +43,7 @@ int	main(int argc, char **argv)
 	fd = open(argv[1], O_RDONLY);
 	if (fd == -1)
 		return (1);
-	get_next_line(fd);
+	printf("[%s]\n", get_next_line(fd));
 	close(fd);
 	return (0);
 }

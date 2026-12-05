@@ -6,7 +6,7 @@
 /*   By: tom <tom@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:49:07 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/05 13:45:04 by tom              ###   ########.fr       */
+/*   Updated: 2026/12/05 14:10:06 by tom              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 	return (dst_len + src_len);
 }
 
-char	*ft_strjoin(void  *s1, char  *s2)
+char	*ft_strjoin(char  *s1, char  *s2)
 {
 	char	*dest;
 	size_t	len;
@@ -86,6 +86,8 @@ char	*ft_strjoin(void  *s1, char  *s2)
 	len = ft_strlen(s1) + ft_strlen(s2);
 	if (!s2)
 		return (NULL);
+	if (!s1)
+		s1 = "";
 	dest = malloc(sizeof(char) * len + 1);
 	if (!dest)
 		return (NULL);
