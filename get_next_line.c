@@ -6,7 +6,7 @@
 /*   By: tom <tom@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:50:33 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/05 15:11:29 by tom              ###   ########.fr       */
+/*   Updated: 2026/12/05 15:19:05 by tom              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ static char *clear_tmp(char *tmp)
 {
 	char *new;
 	size_t 	i;
-	size_t	j;
 
 	i = 0;
 	if (!tmp)
@@ -32,9 +31,7 @@ static char *clear_tmp(char *tmp)
 	new = malloc(sizeof(char) * (ft_strlen(tmp + i) + 1));
 	if (!new)
 		return (NULL);
-	j = 0;
 	ft_strlcpy(new, tmp + i, ft_strlen(tmp + i) + 1);
-	new[j] = '\0';
 	free(tmp);
 	return (new);
 }
@@ -67,11 +64,16 @@ static char	*extract_line(char *tmp)
 
 char *get_next_line(int fd)
 {
-	char	buf[BUFFER_SIZE + 1];
+	char	*buf;
 	ssize_t	j;
 	static char *tmp;
 	char *line;
 
+	if (BUFFER_SIZE <= 0)
+		return (NULL);
+	buf = malloc(BUFFER_SIZE + 1);
+	if (!buf)
+		return (NULL);
 	j = read(fd, buf, BUFFER_SIZE);
 	while (j > 0)
 	{
@@ -81,6 +83,7 @@ char *get_next_line(int fd)
 			break ;
 		j = read(fd, buf, BUFFER_SIZE);
 	}
+	free(buf);
 	line = extract_line(tmp);
 	tmp = clear_tmp(tmp);
 	return (line);
