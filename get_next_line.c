@@ -6,7 +6,7 @@
 /*   By: tom <tom@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:50:33 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/05 15:01:19 by tom              ###   ########.fr       */
+/*   Updated: 2026/12/05 15:11:29 by tom              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ static char *clear_tmp(char *tmp)
 	size_t	j;
 
 	i = 0;
+	if (!tmp)
+		return (NULL);
 	while (tmp[i] != '\n' && tmp[i] != '\0')
 		i++;
 	if (tmp[i] == '\0')
@@ -27,15 +29,11 @@ static char *clear_tmp(char *tmp)
 		return (NULL);
 	}
 	i++;
-	new = malloc(sizeof(char) * i + 1);
+	new = malloc(sizeof(char) * (ft_strlen(tmp + i) + 1));
 	if (!new)
 		return (NULL);
 	j = 0;
-	while (tmp[i + j])
-	{
-		new[j] = tmp[i + j];
-		j++;
-	}
+	ft_strlcpy(new, tmp + i, ft_strlen(tmp + i) + 1);
 	new[j] = '\0';
 	free(tmp);
 	return (new);

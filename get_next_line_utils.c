@@ -6,7 +6,7 @@
 /*   By: tom <tom@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:49:07 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/05 14:11:29 by tom              ###   ########.fr       */
+/*   Updated: 2026/12/05 15:12:28 by tom              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,10 +81,12 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 char	*ft_strjoin(char  *s1, char  *s2)
 {
 	char	*dest;
+	char 	*start;
 	size_t	len;
 
 	if (!s2)
 		return (NULL);
+	start = s1;
 	if (!s1)
 		s1 = "";
 	len = ft_strlen(s1) + ft_strlen(s2);
@@ -93,5 +95,6 @@ char	*ft_strjoin(char  *s1, char  *s2)
 		return (NULL);
 	ft_strlcpy(dest, s1, len + 1);
 	ft_strlcat(dest, s2, len + 1);
+	free(start);
 	return (dest);
 }
