@@ -3,19 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tom <tom@student.42.fr>                    +#+  +:+       +#+        */
+/*   By: tommilli <tommilli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:50:33 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/05 15:19:05 by tom              ###   ########.fr       */
+/*   Updated: 2026/12/07 15:33:54 by tommilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char *clear_tmp(char *tmp)
+char	*free_me(char *check)
 {
-	char *new;
-	size_t 	i;
+	free(check);
+	return (NULL);
+}
+
+static char	*clear_tmp(char *tmp)
+{
+	char	*new;
+	size_t	i;
 
 	i = 0;
 	if (!tmp)
@@ -23,14 +29,11 @@ static char *clear_tmp(char *tmp)
 	while (tmp[i] != '\n' && tmp[i] != '\0')
 		i++;
 	if (tmp[i] == '\0')
-	{
-		free(tmp);
-		return (NULL);
-	}
+		return (free_me(tmp));
 	i++;
 	new = malloc(sizeof(char) * (ft_strlen(tmp + i) + 1));
 	if (!new)
-		return (NULL);
+		return (free_me(tmp));
 	ft_strlcpy(new, tmp + i, ft_strlen(tmp + i) + 1);
 	free(tmp);
 	return (new);
@@ -62,12 +65,12 @@ static char	*extract_line(char *tmp)
 	return (line);
 }
 
-char *get_next_line(int fd)
+char	*get_next_line(int fd)
 {
-	char	*buf;
-	ssize_t	j;
-	static char *tmp;
-	char *line;
+	char		*buf;
+	ssize_t		j;
+	static char	*tmp;
+	char		*line;
 
 	if (BUFFER_SIZE <= 0)
 		return (NULL);
@@ -79,6 +82,8 @@ char *get_next_line(int fd)
 	{
 		buf[j] = '\0';
 		tmp = ft_strjoin(tmp, buf);
+		if (!tmp)
+			return (free_me(buf));
 		if (ft_strchr(tmp, IS_SEP))
 			break ;
 		j = read(fd, buf, BUFFER_SIZE);
@@ -89,26 +94,21 @@ char *get_next_line(int fd)
 	return (line);
 }
 
-#include <fcntl.h>
-#include <stdio.h>
+// #include <fcntl.h>
+// #include <stdio.h>
 
-int	main(int argc, char **argv)
-{
-	int	fd;
-	char *line;
+// int	main(int argc, char **argv)
+// {
+// 	int	fd;
+// 	char *line;
 
-	if (argc != 2)
-		return (1);
-	fd = open(argv[1], O_RDONLY);
-	if (fd == -1)
-		return (1);
-	line = get_next_line(fd);
-	while (line)
-	{
-		printf("%s", line);
-		free(line);
-		line = get_next_line(fd);
-	}
-	close(fd);
-	return (0);
-}
+// 	fd = open(argv[1], O_RDONLY);
+// 	line = get_next_line(fd);
+// 	while (line)
+// 	{
+// 		printf("%s", line);
+// 		free(line);
+// 		line = get_next_line(fd);
+// 	}
+// 	close(fd);
+// }

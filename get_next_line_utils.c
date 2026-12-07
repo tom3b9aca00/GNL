@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tom <tom@student.42.fr>                    +#+  +:+       +#+        */
+/*   By: tommilli <tommilli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:49:07 by tommilli          #+#    #+#             */
-/*   Updated: 2026/12/05 15:12:28 by tom              ###   ########.fr       */
+/*   Updated: 2026/12/07 15:33:50 by tommilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,21 +78,21 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 	return (dst_len + src_len);
 }
 
-char	*ft_strjoin(char  *s1, char  *s2)
+char	*ft_strjoin(char *s1, char *s2)
 {
 	char	*dest;
-	char 	*start;
+	char	*start;
 	size_t	len;
 
 	if (!s2)
-		return (NULL);
+		return (free_me(s1));
 	start = s1;
 	if (!s1)
 		s1 = "";
 	len = ft_strlen(s1) + ft_strlen(s2);
 	dest = malloc(sizeof(char) * len + 1);
 	if (!dest)
-		return (NULL);
+		return (free_me(start));
 	ft_strlcpy(dest, s1, len + 1);
 	ft_strlcat(dest, s2, len + 1);
 	free(start);
